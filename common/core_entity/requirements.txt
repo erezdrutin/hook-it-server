@@ -1,0 +1,2 @@
+-r ../exceptions/requirements.txt
+-r ../async_sqlalchemy_client/requirements.txt

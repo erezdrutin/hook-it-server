@@ -1,0 +1,8 @@
+README.md
+common/async_gws_client/glskus.py
+*.pyc
+*.pyo
+*.pyd
+__pycache__
+.pytest_cache
+pre-commit-config.yaml

@@ -1,0 +1,12 @@
+# Direct connection host (NOT the pooler URL - pg_cron/pg_net need direct access)
+database_host     = "db.xxxx.supabase.co"
+database_password = "your-database-password"
+
+# hook_core public URL (where pg_net can reach the service)
+hook_core_base_url = "https://your-hook-core-domain.com"
+
+# Must match one of the VALID_API_KEYS in hook_core settings
+hook_core_api_key = "your-api-key"
+
+# Optional: override the default schedule (every hour 9AM-6PM Mon-Fri)
+# task_cron_schedule = "0 9-18 * * 1-5"

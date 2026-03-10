@@ -1,0 +1,2 @@
+-r ../async_http_client/requirements.txt
+-r ../exceptions/requirements.txt

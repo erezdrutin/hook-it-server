@@ -1,0 +1,14 @@
+-r ../../common/webserver/requirements.txt
+-r ../../common/async_http_client/requirements.txt
+-r ../../common/async_entra_client/requirements.txt
+-r ../../common/async_jamf_client/requirements.txt
+-r ../../common/async_jumpcloud_client/requirements.txt
+-r ../../common/async_okta_client/requirements.txt
+-r ../../common/async_slack_client/requirements.txt
+-r ../../common/nango_client/requirements.txt
+-r ../../common/jira_client/requirements.txt
+-r ../../common/async_gws_client/requirements.txt
+-r ../../common/core_entity/requirements.txt
+-r ../../common/async_bigquery_client/requirements.txt
+-r ../../common/supabase_client/requirements.txt
+croniter>=2.0.0

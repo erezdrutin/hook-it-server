@@ -1,0 +1,5 @@
+# Root-level dev tooling. Service runtime deps live in services/<name>/requirements.txt
+ruff>=0.15.2
+pre_commit==4.2.0
+pytest==9.0.2
+pytest-asyncio==1.3.0

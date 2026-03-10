@@ -1,0 +1,47 @@
+"""enable_scheduling_extensions
+
+Revision ID: 12b6a816617e
+Revises: 0e96b1a9ec59
+Create Date: 2026-03-07 16:00:00.000000
+
+These extensions require superuser privileges and must run against a direct
+database connection (not a pooled one). The migration creates its own engine
+using `database_direct_url` (falling back to `database_url` if unset).
+"""
+
+from collections.abc import Sequence
+
+from sqlalchemy import create_engine, text
+
+from services.hook_core.settings import settings
+
+# revision identifiers, used by Alembic.
+revision: str = "12b6a816617e"
+down_revision: str = "0e96b1a9ec59"
+branch_labels: str | Sequence[str] | None = None
+depends_on: str | Sequence[str] | None = None
+
+# Extensions require a direct (non-pooled) connection with superuser privileges.
+_direct_url = settings.session_pooled_db_url
+
+
+def upgrade() -> None:
+    engine = create_engine(_direct_url)
+    with engine.connect() as conn:
+        conn.execute(text("CREATE EXTENSION IF NOT EXISTS pg_cron SCHEMA pg_catalog"))
+        conn.execute(text("CREATE EXTENSION IF NOT EXISTS pg_net SCHEMA extensions"))
+        conn.execute(text("CREATE EXTENSION IF NOT EXISTS pgsodium"))
+        conn.execute(text("CREATE EXTENSION IF NOT EXISTS supabase_vault SCHEMA vault"))
+        conn.commit()
+    engine.dispose()
+
+
+def downgrade() -> None:
+    engine = create_engine(_direct_url)
+    with engine.connect() as conn:
+        conn.execute(text("DROP EXTENSION IF EXISTS supabase_vault"))
+        conn.execute(text("DROP EXTENSION IF EXISTS pgsodium"))
+        conn.execute(text("DROP EXTENSION IF EXISTS pg_net"))
+        conn.execute(text("DROP EXTENSION IF EXISTS pg_cron"))
+        conn.commit()
+    engine.dispose()

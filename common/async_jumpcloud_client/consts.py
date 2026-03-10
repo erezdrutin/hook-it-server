@@ -1,0 +1,5 @@
+JUMPCLOUD_API_BASE_URL = "https://console.jumpcloud.com/api"
+JUMPCLOUD_USERS_ENDPOINT = "/systemusers"
+JUMPCLOUD_SYSTEMS_ENDPOINT = "/systems"
+JUMPCLOUD_SYSTEM_INSIGHTS_ENDPOINT = "/v2/systeminsights/system_info"
+JUMPCLOUD_SYSTEM_USERS_ENDPOINT = "/v2/systems/{system_id}/users"
